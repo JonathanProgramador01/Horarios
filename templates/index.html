@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Bienvenido{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <div class="home-wrapper text-center">
+        <h1>Bienvenido a Nuestra Plataforma</h1>
+        <p class="lead">Por favor, inicia sesión o regístrate para continuar.</p>
+        <div>
+            <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg m-2">Iniciar Sesión</a>
+            <a href="{{ url_for('register') }}" class="btn btn-secondary btn-lg m-2">Registrarse</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

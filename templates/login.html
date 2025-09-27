@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+   <div class="auth-card" style="max-width:450px;">
+
+        <div class="auth-header">
+            <div class="logo">
+                <i class="fas fa-calendar-alt"></i>
+                <h1>Horarios</h1>
+            </div>
+            <p>Ingresa a tu cuenta</p>
+        </div>
+
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="username" placeholder="Nombre de usuario" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" placeholder="Contraseña" required>
+                </div>
+            </div>
+
+            <div class="form-options">
+                <label class="checkbox">
+                    <input type="checkbox" name="remember">
+                    <span class="checkmark"></span>
+                    Recordarme
+                </label>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                <i class="fas fa-sign-in-alt"></i>
+                Iniciar Sesión
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>¿No tienes cuenta? <a href="{{ url_for('register') }}">Regístrate aquí</a></p>
+        </div>
+    </div>
+
+    <div class="auth-background">
+<div class="floating-icons">
+    <!-- Esquinas -->
+    <i class="fas fa-graduation-cap"></i>
+    <i class="fas fa-university"></i>
+    <i class="fas fa-book"></i>
+    <i class="fas fa-clock"></i>
+
+    <!-- Borde superior -->
+    <i class="fas fa-calendar-alt"></i>
+    <i class="fas fa-chalkboard-teacher"></i>
+    <i class="fas fa-laptop-code"></i>
+
+    <!-- Borde inferior -->
+    <i class="fas fa-microscope"></i>
+    <i class="fas fa-calculator"></i>
+    <i class="fas fa-atom"></i>
+
+    <!-- Borde izquierdo -->
+    <i class="fas fa-pencil-alt"></i>
+    <i class="fas fa-globe-americas"></i>
+    <i class="fas fa-flask"></i>
+
+    <!-- Borde derecho -->
+    <i class="fas fa-brain"></i>
+    <i class="fas fa-lightbulb"></i>
+    <i class="fas fa-trophy"></i>
+</div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Registro{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <div class="logo">
+                <i class="fas fa-calendar-alt"></i>
+                <h1>Horarios UPC</h1>
+            </div>
+            <p>Crea tu cuenta</p>
+        </div>
+
+        <form method="POST" class="auth-form">
+            <!-- Primera fila horizontal -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="nombre" placeholder="Tu nombre" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Apellido</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="apellido" placeholder="Tu apellido" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segunda fila horizontal -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nombre de usuario</label>
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" name="username" placeholder="Ej: juan123" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" name="email" placeholder="ejemplo@correo.com" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tercera fila horizontal -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Carrera</label>
+                    <div class="input-group">
+                        <i class="fas fa-graduation-cap"></i>
+                        <select name="carrera" required>
+                            <option value="">Selecciona tu carrera</option>
+                            {% for carrera in carreras %}
+                            <option value="{{ carrera.id }}">{{ carrera.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Semestre</label>
+                    <div class="input-group">
+                        <i class="fas fa-layer-group"></i>
+                        <select name="semestre" required>
+                            <option value="">Selecciona semestre</option>
+                            {% for i in range(1, 11) %}
+                            <option value="{{ i }}">{{ i }}° Semestre</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cuarta fila horizontal -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="password" placeholder="Mínimo 6 caracteres" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Confirmar contraseña</label>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" name="confirm_password" placeholder="Repite tu contraseña" required>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="auth-btn">
+                <i class="fas fa-user-plus"></i>
+                Crear Cuenta
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión aquí</a></p>
+        </div>
+    </div>
+
+    <div class="auth-background">
+        <div class="floating-icons">
+            <!-- Tus iconos flotantes -->
+            <i class="fas fa-graduation-cap"></i>
+            <i class="fas fa-university"></i>
+            <i class="fas fa-book"></i>
+            <i class="fas fa-clock"></i>
+        </div>
+    </div>
+</div>
+{% endblock %}

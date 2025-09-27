@@ -1,0 +1,127 @@
+
+-- ============================
+-- INSERTAR CARRERAS
+-- ============================
+
+-- Plantel Cien Metros
+INSERT INTO Carreras (nombre, codigo, duracion_semestres, plantel) VALUES
+('Cinematografía', 'CINE01', 8, 'Plantel Cien Metros'),
+('Derecho', 'DER01', 9, 'Plantel Cien Metros'),
+('Diseño y Comunicación Visual', 'DCV01', 8, 'Plantel Cien Metros'),
+('Enseñanza de Inglés', 'ENG01', 8, 'Plantel Cien Metros'),
+('Ingeniería en Sistemas Computacionales', 'ISC01', 9, 'Plantel Cien Metros'),
+('Pedagogía', 'PED01', 8, 'Plantel Cien Metros'),
+('Pedagogía del Deporte', 'PDEP01', 8, 'Plantel Cien Metros'),
+('Psicología', 'PSI01', 9, 'Plantel Cien Metros'),
+('Relaciones Internacionales', 'RI01', 9, 'Plantel Cien Metros');
+
+-- Plantel Acueducto
+INSERT INTO Carreras (nombre, codigo, duracion_semestres, plantel) VALUES
+('Administración', 'ADM01', 8, 'Plantel Acueducto'),
+('Arquitectura', 'ARQ01', 10, 'Plantel Acueducto'),
+('Contaduría', 'CON01', 8, 'Plantel Acueducto'),
+('Derecho', 'DER02', 9, 'Plantel Acueducto'),
+('Diseño y Comunicación Visual', 'DCV02', 8, 'Plantel Acueducto'),
+('Enfermería', 'ENF01', 8, 'Plantel Acueducto'),
+('Fisioterapia', 'FIS01', 8, 'Plantel Acueducto'),
+('Ingeniería Industrial', 'IIND01', 9, 'Plantel Acueducto'),
+('Mercadotecnia', 'MER01', 8, 'Plantel Acueducto'),
+('Nutrición y Dietética', 'NUT01', 8, 'Plantel Acueducto'),
+('Psicología', 'PSI02', 9, 'Plantel Acueducto'),
+('Químico Farmacéutico Biólogo (QFB)', 'QFB01', 9, 'Plantel Acueducto'),
+('Turismo', 'TUR01', 8, 'Plantel Acueducto');
+
+
+
+
+
+
+
+
+INSERT INTO Usuarios (id, username, email, password_hash, rol, creado_en)
+VALUES
+(1, 'admin1', 'admin@universidad.com', 'hash_admin123', 'admin', NOW());
+-- Usuario Profesor 1
+INSERT INTO Usuarios (id, username, email, password_hash, rol, creado_en)
+VALUES
+(2, 'jlopez', 'jlopez@universidad.com', 'hash_prof123', 'profesor', NOW());
+
+INSERT INTO Profesores (id, usuario_id, nombre, apellido, correo, departamento)
+VALUES
+(1, 2, 'Juan', 'López', 'jlopez@universidad.com', 'Ingeniería');
+
+-- Usuario Profesor 2
+INSERT INTO Usuarios (id, username, email, password_hash, rol, creado_en)
+VALUES
+(3, 'mgarcia', 'mgarcia@universidad.com', 'hash_prof456', 'profesor', NOW());
+
+INSERT INTO Profesores (id, usuario_id, nombre, apellido, correo, departamento)
+VALUES
+(2, 3, 'María', 'García', 'mgarcia@universidad.com', 'Ciencias Sociales');
+-- Usuario Estudiante 1
+INSERT INTO Usuarios (id, username, email, password_hash, rol, creado_en)
+VALUES
+(4, 'cfernandez', 'cfernandez@universidad.com', 'hash_est123', 'estudiante', NOW());
+
+INSERT INTO Estudiantes (id, usuario_id, nombre, apellido, matricula, carrera_id, semestre_actual)
+VALUES
+(1, 4, 'Carlos', 'Fernández', 'A2023001', 1, 3);
+
+-- Usuario Estudiante 2
+INSERT INTO Usuarios (id, username, email, password_hash, rol, creado_en)
+VALUES
+(5, 'lramirez', 'lramirez@universidad.com', 'hash_est456', 'estudiante', NOW());
+
+INSERT INTO Estudiantes (id, usuario_id, nombre, apellido, matricula, carrera_id, semestre_actual)
+VALUES
+(2, 5, 'Laura', 'Ramírez', 'A2023002', 2, 5);
+
+-- Usuario Profesor 3
+INSERT INTO Usuarios (id, username, email, password_hash, rol, creado_en)
+VALUES
+(6, 'rhernandez', 'rhernandez@universidad.com', 'hash_prof789', 'profesor', NOW());
+
+INSERT INTO Profesores (id, usuario_id, nombre, apellido, correo, departamento)
+VALUES
+(3, 6, 'Roberto', 'Hernández', 'rhernandez@universidad.com', 'Arquitectura');
+
+-- Usuario Profesor 4
+INSERT INTO Usuarios (id, username, email, password_hash, rol, creado_en)
+VALUES
+(7, 'asantos', 'asantos@universidad.com', 'hash_prof101', 'profesor', NOW());
+
+INSERT INTO Profesores (id, usuario_id, nombre, apellido, correo, departamento)
+VALUES
+(4, 7, 'Ana', 'Santos', 'asantos@universidad.com', 'Derecho');
+
+-- Usuario Estudiante 3 (Cinematografía - Plantel Cien Metros)
+INSERT INTO Usuarios (id, username, email, password_hash, rol, creado_en)
+VALUES
+(8, 'jmartinez', 'jmartinez@universidad.com', 'hash_est789', 'estudiante', NOW());
+
+INSERT INTO Estudiantes (id, usuario_id, nombre, apellido, matricula, carrera_id, semestre_actual)
+VALUES
+(3, 8, 'Javier', 'Martínez', 'A2023003', 1, 2);
+
+-- Usuario Estudiante 4 (Ingeniería en Sistemas - Plantel Cien Metros)
+INSERT INTO Usuarios (id, username, email, password_hash, rol, creado_en)
+VALUES
+(9, 'mperez', 'mperez@universidad.com', 'hash_est101', 'estudiante', NOW());
+
+INSERT INTO Estudiantes (id, usuario_id, nombre, apellido, matricula, carrera_id, semestre_actual)
+VALUES
+(4, 9, 'Mónica', 'Pérez', 'A2023004', 5, 1);
+
+-- Usuario Estudiante 5 (Arquitectura - Plantel Acueducto)
+INSERT INTO Usuarios (id, username, email, password_hash, rol, creado_en)
+VALUES
+(10, 'jrios', 'jrios@universidad.com', 'hash_est202', 'estudiante', NOW());
+
+INSERT INTO Estudiantes (id, usuario_id, nombre, apellido, matricula, carrera_id, semestre_actual)
+VALUES
+(5, 10, 'Jorge', 'Ríos', 'A2023005', 11, 6);
+
+-- Usuario Estudiante 6 (Psicología - Plantel Acueducto)
+INSERT INTO Usuarios (id, username, email, password_hash, rol, creado_en)
+VALUES
+(11, 'dlopez', 'dlopez@universidad.com', 'hash_est303', 'estudiante', NOW());

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="welcome-section">
+        <h1>Bienvenido, {{ estudiante.nombre }} {{ estudiante.apellido }}</h1>
+        <p>Panel de control del estudiante</p>
+    </div>
+
+    <div class="info-cards">
+        <div class="info-card">
+            <i class="fas fa-user-graduate"></i>
+            <h3>Información Académica</h3>
+            <p><strong>Carrera:</strong> {{ estudiante.carrera_nombre }}</p>
+            <p><strong>Semestre:</strong> {{ estudiante.semestre_actual }}°</p>
+            <p><strong>Matrícula:</strong> {{ estudiante.matricula }}</p>
+        </div>
+
+        <div class="info-card">
+            <i class="fas fa-user"></i>
+            <h3>Información Personal</h3>
+            <p><strong>Usuario:</strong> {{ estudiante.username }}</p>
+            <p><strong>Email:</strong> {{ estudiante.email }}</p>
+            <p><strong>Nombre:</strong> {{ estudiante.nombre }} {{ estudiante.apellido }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
